@@ -1,0 +1,13 @@
+/* auth.css — login & registration */
+.auth-main { padding: 40px 0 20px; }
+.auth-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; max-width: 1000px; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-hover); padding: 0; background: #fff; border: 1px solid var(--border); }
+.auth-aside { background: linear-gradient(160deg, #0071E3, #004fa6); color: #fff; padding: 44px 36px; display: flex; flex-direction: column; gap: 22px; justify-content: center; }
+.auth-aside h2 { font-size: 1.7rem; line-height: 1.2; }
+.auth-points { display: flex; flex-direction: column; gap: 12px; } .auth-points li { display: flex; gap: 10px; align-items: center; font-size: .94rem; color: rgba(255,255,255,.92); }
+.auth-card { border: 0; box-shadow: none; border-radius: 0; padding: 36px 40px; }
+.auth-card h1 { font-size: 1.8rem; margin: 22px 0 6px; }
+.auth-card .form-banner { margin: 14px 0; }
+.auth-card form { margin-top: 18px; }
+.demo-box { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--bg); border-radius: 12px; padding: 10px 14px; margin-top: 16px; }
+.demo-box code { background: #e8ebf0; padding: 1px 6px; border-radius: 6px; font-size: .78rem; }
+.auth-switch { text-align: center; margin-top: 20px; color: var(--text-2); font-size: .9rem; }

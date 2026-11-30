@@ -1,0 +1,13 @@
+'use strict';
+const router = require('express').Router();
+const { body } = require('express-validator');
+const c = require('../controllers/schemeController');
+const validate = require('../middleware/validate');
+router.get('/', c.list);
+router.get('/search', c.suggest);
+router.get('/meta', c.meta);
+router.post('/by-slugs', body('slugs').isArray({ max: 100 }).withMessage('slugs must be an array'), validate, c.bySlugs);
+router.post('/match', body('profile').optional().isObject(), body('filters').optional().isObject(), validate, c.match);
+router.post('/evaluate', body('slug').isString().notEmpty(), body('profile').optional().isObject(), validate, c.evaluate);
+router.get('/:idOrSlug', c.detail);
+module.exports = router;
