@@ -22,10 +22,7 @@ function validate(f) {
   if (f.address.trim().length < 10) e.address = 'Enter your full address (at least 10 characters)';
   if (!f.state) e.state = 'Select your state';
   if (!/^[1-9]\d{5}$/.test(f.pincode.trim())) e.pincode = 'Enter a valid 6-digit PIN code';
-  if (f.aadhaarLast4 && !/^\d{4}$/.test(f.aadhaarLast4)) e.aadhaarLast4 = 'Enter only the last 4 digits of Aadhaar';
   if (f.annualIncome !== '' && !(Number(f.annualIncome) >= 0 && Number(f.annualIncome) <= 1e9)) e.annualIncome = 'Enter a valid annual income';
-  if (f.bankAccountLast4 && !/^\d{4}$/.test(f.bankAccountLast4)) e.bankAccountLast4 = 'Enter only the last 4 digits of the account number';
-  if (f.ifsc && !/^[A-Za-z]{4}0[A-Za-z0-9]{6}$/.test(f.ifsc)) e.ifsc = 'Enter a valid IFSC code';
   if (f.notes.length > 500) e.notes = 'Notes must be under 500 characters';
   if (!f.declaration) e.declaration = 'You must accept the declaration';
   return e;
@@ -99,7 +96,7 @@ export default function ApplyScheme() {
       <nav className="breadcrumb" aria-label="Breadcrumb"><Link to="/all-schemes">Schemes</Link><span>/</span><Link to={`/schemes/${s.id}`}>{s.name}</Link><span>/</span><span aria-current="page">Apply</span></nav>
       <div className="page-head"><div><h1>Apply via CitizenSchemes</h1><p className="lead">Fill in your details to record an application for this scheme.</p></div></div>
       <div className="apply-scheme"><Icon name="landmark" size={20} /><div><strong>{s.name}</strong><div className="muted small">{s.ministry} • {s.jurisdiction === 'State' ? s.stateName : 'Central'}</div></div></div>
-      <div className="form-banner warn-banner" style={{ marginTop: 12 }}><Icon name="info" size={16} /><span><strong>Please note.</strong> Applications are recorded and tracked inside CitizenSchemes only; they are not submitted to any government system. Never enter your full Aadhaar or bank account number — only the last 4 digits are asked.</span></div>
+      <div className="form-banner warn-banner" style={{ marginTop: 12 }}><Icon name="info" size={16} /><span><strong>Please note.</strong> Applications are recorded and tracked inside CitizenSchemes only; they are not submitted to any government system. Do not enter Aadhaar, bank or any other sensitive ID details on this site.</span></div>
       {banner && <div className={`form-banner ${banner.type}`} role="alert" style={{ marginTop: 12 }}>{banner.msg} {banner.track && <Link className="link" to="/track-status">View my applications</Link>}</div>}
 
       <form onSubmit={submit} noValidate>
@@ -120,11 +117,8 @@ export default function ApplyScheme() {
             <Field k="occupation" label="Occupation"><select id="f-occupation" value={f.occupation} onChange={set('occupation')}><option value="">Select</option>{OCCUPATIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Field>
           </div>
         </section>
-        <section className="card apply-card"><h2>Identity &amp; bank (last 4 digits only)</h2>
+        <section className="card apply-card"><h2>Additional details</h2>
           <div className="apply-grid">
-            <Field k="aadhaarLast4" label="Aadhaar — last 4 digits"><input id="f-aadhaarLast4" inputMode="numeric" placeholder="XXXX" value={f.aadhaarLast4} onChange={digits('aadhaarLast4', 4)} /></Field>
-            <Field k="bankAccountLast4" label="Bank account — last 4 digits"><input id="f-bankAccountLast4" inputMode="numeric" placeholder="XXXX" value={f.bankAccountLast4} onChange={digits('bankAccountLast4', 4)} /></Field>
-            <Field k="ifsc" label="Bank IFSC code">{input('ifsc', { maxLength: 11, placeholder: 'e.g. SBIN0001234' })}</Field>
             <Field k="notes" label="Additional notes (optional)" full><textarea id="f-notes" value={f.notes} onChange={set('notes')} maxLength={500} /></Field>
           </div>
           <div className="field"><label className="check-row"><input type="checkbox" checked={f.declaration} onChange={set('declaration')} /><span>I declare that the information given is true and correct. I understand this application is recorded within CitizenSchemes and is not an official government submission.</span></label><p className="field-error">{errs.declaration || ''}</p></div>

@@ -109,7 +109,6 @@ export default function Recommendations() {
           <div className="filter-group"><h3>SCHEME JURISDICTION</h3><div>{opt('juris', 'Central', 'Central Government', facets.jurisdictions.Central)}{opt('juris', 'State', (profile.state || 'State') + ' State Government', facets.jurisdictions.State)}</div></div>
           <div className="filter-group"><h3>BENEFIT MODALITY</h3><div>{Object.entries(BENEFIT_TYPES).map(([k, l]) => opt('benefit', k, k === 'loan' ? 'Subsidized Loan / Credit' : l, facets.benefitTypes[k]))}</div></div>
           <div className="filter-group"><h3>SUBMISSION METHOD</h3><div>{Object.entries(METHODS).map(([k, l]) => opt('method', k, l, facets.methods[k]))}</div></div>
-          <div className="assist-mini"><Icon name="headset" size={16} /><div><strong>Need Assistance?</strong><span className="muted small">Toll-free helpline:</span><a href="tel:18001100022">1800-11-0022</a></div></div>
         </aside>
 
         <section className="recs-list" aria-live="polite" ref={listTop}>

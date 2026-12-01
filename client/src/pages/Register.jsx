@@ -66,7 +66,7 @@ export default function Register() {
           </ul>
         </aside>
         <section className="card auth-card">
-          <Link className="brand" to="/"><span className="brand-mark ico"><Icon name="landmark" size={20} /></span><span className="brand-text"><strong>CitizenSchemes</strong><small>NATIONAL REGISTRY</small></span></Link>
+          <Link className="brand" to="/"><span className="brand-mark ico"><Icon name="landmark" size={20} /></span><span className="brand-text"><strong>CitizenSchemes</strong><small>SCHEME FINDER</small></span></Link>
           <h1>Create Account</h1>
           {banner && <div className={`form-banner ${banner.cls}`} role="alert">{banner.msg}</div>}
           <form onSubmit={submit} noValidate>

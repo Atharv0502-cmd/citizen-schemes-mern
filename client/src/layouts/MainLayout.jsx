@@ -20,22 +20,20 @@ function Header() {
   return (
     <>
       <div className="topbar"><div className="container topbar-inner">
-        <span className="topbar-left"><i className="live-dot" aria-hidden="true" />Government of India <span className="topbar-muted">• Official National Welfare Portal (Demo Prototype)</span></span>
+        <span className="topbar-left"><i className="live-dot" aria-hidden="true" />Independent project <span className="topbar-muted">• Not a government website • Demo prototype</span></span>
         <span className="topbar-right">
           <a href="#main" className="skip-link">Skip to content</a>
           <button type="button" className="topbar-btn" aria-pressed={hc} onClick={() => setHc(!hc)}><Icon name="contrast" size={14} /> Contrast</button>
           <label className="lang-select"><Icon name="globe" size={14} /><select aria-label="Language" value="en" onChange={() => toast('Hindi translation is not available yet. Showing English.', 'info')}><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
         </span></div></div>
       <header className="site-header"><div className="container header-inner">
-        <Link className="brand" to="/" aria-label="CitizenSchemes home"><span className="brand-mark"><Icon name="landmark" size={20} /></span><span className="brand-text"><strong>CitizenSchemes</strong><small>NATIONAL REGISTRY</small></span></Link>
+        <Link className="brand" to="/" aria-label="CitizenSchemes home"><span className="brand-mark"><Icon name="landmark" size={20} /></span><span className="brand-text"><strong>CitizenSchemes</strong><small>SCHEME FINDER</small></span></Link>
         <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="siteNav" aria-label="Open menu" onClick={() => setMenu(!menu)}><Icon name={menu ? 'x' : 'menu'} size={22} /></button>
         <nav className={`site-nav${menu ? ' open' : ''}`} id="siteNav" aria-label="Primary">
           {NAV.map(([to, label, ic]) => <Link key={to} to={to} className={to === active ? 'active' : ''} aria-current={to === active ? 'page' : undefined}><Icon name={ic} size={15} /><span>{label}</span></Link>)}
-          <a className="nav-phone-mobile" href="tel:18001100022"><Icon name="phone" size={15} /><span>1800-11-0022</span></a>
-        </nav>
+                  </nav>
         <div className="header-actions">
-          <a className="phone-chip" href="tel:18001100022"><Icon name="phone" size={14} />1800-11-0022</a>
-          {user ? (
+                    {user ? (
             <div className="user-menu">
               <button type="button" className="btn btn-primary btn-sm user-btn" aria-expanded={dd} aria-haspopup="true" onClick={(e) => { e.stopPropagation(); setDd(!dd); }}><Icon name="user" size={15} /><span>{user.name.split(' ')[0]}</span><Icon name="chevD" size={14} /></button>
               <div className="user-dropdown" hidden={!dd}>
@@ -59,12 +57,12 @@ function Footer() {
       <div className="footer-grid">
         <div className="footer-brand"><Link className="brand" to="/"><span className="brand-mark"><Icon name="landmark" size={18} /></span><span className="brand-text"><strong>CitizenSchemes Portal</strong></span></Link>
           <p>Portal for discovering central, state and union territory welfare schemes, checking indicative eligibility and keeping track of your applications. Scheme information comes from a supplied dataset and is not an official government service.</p>
-          <div className="footer-badges"><span className="badge badge-grey"><Icon name="check" size={12} /> Dataset-driven</span><span className="badge badge-grey"><Icon name="shield" size={12} /> JWT-secured accounts</span></div></div>
-        <div><h4>Citizen Charter</h4><ul>
-          {[['about', 'About CitizenSchemes'], ['guidelines', 'Eligibility Guidelines'], ['lifecycle', 'Application Lifecycle'], ['rti', 'Right to Information (RTI)'], ['charter', 'Citizen Service Charter']].map(([k, l]) => <li key={k}><Link to={`/help?info=${k}`}>{l}</Link></li>)}</ul></div>
+          <div className="footer-badges"><span className="badge badge-grey"><Icon name="check" size={12} /> Dataset-driven</span><span className="badge badge-grey"><Icon name="info" size={12} /> Not a government site</span></div></div>
+        <div><h4>About</h4><ul>
+          {[['about', 'About CitizenSchemes'], ['guidelines', 'Eligibility Guidelines'], ['lifecycle', 'Application Lifecycle'], ['rti', 'Right to Information (RTI)'], ['charter', 'Service Information']].map(([k, l]) => <li key={k}><Link to={`/help?info=${k}`}>{l}</Link></li>)}</ul></div>
         <div><h4>Browse by Sector</h4><ul>{[['agriculture', 'Agriculture'], ['education', 'Education & Scholarships'], ['healthcare', 'Health & Wellness'], ['social', 'Social Welfare'], ['women', 'Women & Child']].map(([i, l]) => sector(i, l))}</ul></div>
-        <div><h4>Help &amp; Governance</h4><ul>
-          <li><Link to="/help?info=opendata">Open Data Portal (data.gov)</Link></li><li><Link to="/help#grievance">Grievance Redressal (CPGRAMS)</Link></li><li><Link to="/help?info=accessibility">Accessibility Statement</Link></li><li><Link to="/help?info=privacy">Privacy Policy &amp; Terms</Link></li><li><Link to="/help?info=sitemap">Site Map &amp; Statistics</Link></li></ul></div>
+        <div><h4>Help &amp; Resources</h4><ul>
+          <li><Link to="/help?info=opendata">Open Data Information</Link></li><li><Link to="/help#grievance">Grievance Help</Link></li><li><Link to="/help?info=accessibility">Accessibility Statement</Link></li><li><Link to="/help?info=privacy">Privacy Policy &amp; Terms</Link></li><li><Link to="/help?info=sitemap">Site Map &amp; Statistics</Link></li></ul></div>
       </div>
       <div className="footer-bottom"><span>© 2026 CitizenSchemes — Scheme information comes from a supplied dataset and may be incomplete or out of date. Applications recorded here are tracked within CitizenSchemes only; confirm everything on the official portals.</span><span className="footer-ver">v1.0.0</span></div></div></footer>
   );

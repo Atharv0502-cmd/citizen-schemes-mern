@@ -73,5 +73,5 @@ export const FAQS = () => [
   { q: 'Do I have to pay any fee or agent charge to apply?', a: 'No. Government welfare applications do not require any agent or intermediary fee. Report anyone asking for money through the grievance channel on the Help page.' },
   { q: 'Can I apply for multiple schemes at the same time?', a: 'Usually yes, unless a scheme bars duplicate benefits for the same purpose. Check the eligibility section of each scheme.' },
   { q: 'How accurate is the eligibility information shown here?', a: 'It comes from the scheme descriptions in the dataset. Match percentages are indicative, derived from that text. Always confirm eligibility, dates and documents on the official portal before applying.' },
-  { q: 'Where can I get help if my application is delayed?', a: 'Call the toll-free helpline 1800-11-0022 (8 AM - 8 PM) or raise a request from the Help page. You can also check progress on the Track Status page.' }
+  { q: 'Where can I get help if my application is delayed?', a: 'Raise a request from the Help page, or contact the department that runs the scheme. You can also check progress on the Track Status page.' }
 ];

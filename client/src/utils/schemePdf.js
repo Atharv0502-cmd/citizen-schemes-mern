@@ -46,6 +46,6 @@ export async function buildGuidelinesPdf(s) {
   blocks.push({ text: 'How to apply', size: 12, bold: true });
   if (d.steps) d.steps.forEach((st, i) => blocks.push({ text: (i + 1) + '. ' + (st.x || st.t), size: 10, gap: 2 }));
   else blocks.push({ text: cut(d.application) || 'See official guidelines.', size: 10 });
-  blocks.push({ text: 'Official portal: ' + portalUrl(s, d), size: 10, gap: 6 }, { text: 'Helpline: 1800-11-0022', size: 10 });
+  blocks.push({ text: 'Official portal: ' + portalUrl(s, d), size: 10, gap: 6 });
   return buildPdf(blocks);
 }

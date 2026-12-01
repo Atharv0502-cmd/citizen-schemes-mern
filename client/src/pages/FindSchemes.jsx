@@ -179,7 +179,6 @@ export default function FindSchemes() {
             <button type="button" className="link-btn center" onClick={exportPdf}>Export PDF Summary</button>
             <p className="muted small live-note">Indicative estimate based on the top three matched schemes.</p>
           </div>
-          <div className="card help-mini"><span className="help-mini-ico"><Icon name="headset" size={18} /></span><div><span className="kicker">NATIONAL TOLL-FREE HELP</span><a href="tel:18001100022"><strong>1800-11-0022</strong></a> <span className="muted small">(24x7)</span></div></div>
         </aside>
       </div>
 

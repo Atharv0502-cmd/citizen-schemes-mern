@@ -108,7 +108,7 @@ export default function Login() {
       <div className="container auth-wrap">
         <aside className="auth-aside">
           <span className="brand-mark big ico"><Icon name="landmark" size={28} /></span>
-          <h2>One portal for every welfare entitlement.</h2>
+          <h2>An independent scheme finder.</h2>
           <ul className="auth-points">
             <li><span className="ico"><Icon name="check" size={16} /></span> Personalised scheme matches</li>
             <li><span className="ico"><Icon name="check" size={16} /></span> Save and compare schemes</li>
@@ -116,9 +116,10 @@ export default function Login() {
           </ul>
         </aside>
         <section className="card auth-card">
-          <Link className="brand" to="/"><span className="brand-mark ico"><Icon name="landmark" size={20} /></span><span className="brand-text"><strong>CitizenSchemes</strong><small>NATIONAL REGISTRY</small></span></Link>
+          <Link className="brand" to="/"><span className="brand-mark ico"><Icon name="landmark" size={20} /></span><span className="brand-text"><strong>CitizenSchemes</strong><small>SCHEME FINDER</small></span></Link>
           <h1>Welcome Back</h1>
           <p className="muted">Log in to save schemes, view your matches and track applications.</p>
+          <div className="form-banner warn-banner"><span><strong>Independent demo project.</strong> This is not a government website. Do not use passwords from your email, bank or other accounts here.</span></div>
           {banner && <div className={`form-banner ${banner.cls}`} role="alert">{banner.msg}</div>}
           <form onSubmit={submit} noValidate>
             <div className="field"><label htmlFor="identifier">Email address</label><input id="identifier" name="email" type="email" autoComplete="username" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={errs.email ? 'true' : undefined} /><p className="field-error">{errs.email}</p></div>

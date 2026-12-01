@@ -52,7 +52,7 @@ function guidelinesPdf(s) {
   blocks.push({ text: 'How to apply', size: 12, bold: true });
   if (s.steps) s.steps.forEach((st, i) => blocks.push({ text: (i + 1) + '. ' + (st.x || st.t), size: 10, gap: 2 }));
   else blocks.push({ text: cut(s.application) || 'See official guidelines.', size: 10 });
-  blocks.push({ text: 'Official portal: ' + portalUrl(s, s), size: 10, gap: 6 }, { text: 'Helpline: 1800-11-0022', size: 10 });
+  blocks.push({ text: 'Official portal: ' + portalUrl(s, s), size: 10, gap: 6 });
   download(buildPdf(blocks), 'guidelines-' + s.id + '.pdf');
 }
 
@@ -181,7 +181,6 @@ export default function SchemeDetails() {
           <div className="card side-card"><header><span className="side-ico blue"><Icon name="target" size={16} /></span><div><strong>Track Application</strong><span className="muted small">Look up by reference number</span></div></header>
             <form onSubmit={onTrack} noValidate><label className="kicker" htmlFor="refInput">APPLICATION REFERENCE</label><input id="refInput" placeholder="e.g. DL20262500891234" autoComplete="off" value={ref} onChange={(e) => setRef(e.target.value)} /><p className="field-error">{refErr}</p><button className="btn btn-primary btn-block" type="submit">Check Current Status</button></form></div>
           <div className="card side-card"><header><span className="side-ico green"><Icon name="headset" size={16} /></span><div><strong>Support Desk</strong><span className="muted small">National helpline</span></div></header>
-            <a className="contact-row" href="tel:18001100022"><Icon name="phone" size={16} /><div><strong>1800-11-0022</strong><span className="muted small">Daily, 8:00 AM – 8:00 PM</span></div></a>
             <p className="muted small">Questions about this site? Raise a request from the <Link className="link" to="/help">Help page</Link>. For grievances, use the <Link className="link" to="/help#grievance">Grievance Redressal</Link> section.</p></div>
           <div className="card side-card"><header><span className="side-ico orange"><Icon name="pin" size={16} /></span><div><strong>Nearest CSC Kiosk</strong><span className="muted small">Assisted biometric &amp; scanning centre</span></div></header>
             <form className="inline-form" onSubmit={onCsc} noValidate><input inputMode="numeric" maxLength={6} placeholder="Enter PIN code" aria-label="PIN code" value={pin} onChange={(e) => setPin(e.target.value)} /><button className="btn btn-dark btn-sm" type="submit">Find</button></form>

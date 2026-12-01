@@ -34,9 +34,9 @@ export default function Home() {
       <section className="hero container">
         <div className="hero-grid">
           <div className="hero-copy">
-            <span className="pill-label"><i className="dot" /> National Welfare Registry <span className="sep">|</span> Direct Beneficiary Interface</span>
+            <span className="pill-label"><i className="dot" /> Independent Scheme Finder <span className="sep">|</span> Not a government website</span>
             <h1>Welfare programs,<br /><span className="accent">simplified.</span></h1>
-            <p className="lead">Discover verified Central and State entitlements, grants, and subsidies tailored specifically to you.</p>
+            <p className="lead">Browse Central and State welfare scheme information from a public dataset. Always confirm details on the official government portal.</p>
             <form className="search-bar" role="search" onSubmit={submit}>
               <label className="search-state"><span className="ico"><Icon name="pin" size={16} /></span>
                 <select aria-label="State" value={state} onChange={(e) => setState(e.target.value)}><option value="">All India</option>{STATES.map((s) => <option key={s} value={s}>{s}</option>)}</select></label>
@@ -125,7 +125,6 @@ export default function Home() {
           <span className="assist-ico"><span className="ico"><Icon name="headset" size={22} /></span></span>
           <div className="assist-text"><h2>Need assistance with your applications?</h2><p>Toll-free national citizen support &amp; CSC assistance available daily from 8 AM to 8 PM.</p></div>
           <div className="assist-actions">
-            <a className="btn btn-ghost-dark" href="tel:18001100022"><span className="ico"><Icon name="phone" size={15} /></span> 1800-11-0022</a>
             <Link className="btn btn-light" to="/help#whatsapp"><span className="ico"><Icon name="message" size={15} /></span> WhatsApp Assistant</Link>
             <Link className="btn btn-ghost-dark" to="/help#csc"><span className="ico"><Icon name="pin" size={15} /></span> Find CSC</Link>
           </div>

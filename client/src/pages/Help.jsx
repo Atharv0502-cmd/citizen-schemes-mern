@@ -16,7 +16,7 @@ const FAQS = [
   ['Aadhaar & Bank', 'What is DBT and why must my bank account be Aadhaar-seeded?', 'Direct Benefit Transfer sends money straight to your bank account. The account must be linked with Aadhaar so the payment can be mapped to you.'],
   ['Aadhaar & Bank', 'I did not receive an OTP. What now?', 'Check that your mobile number is linked with Aadhaar, wait a minute and retry. If it still fails, visit a CSC / Kendra for biometric authentication.'],
   ['Status & Tracking', 'How can I check my application status?', 'Log in and open the Track Status page. Your applications are listed there, or you can look one up with its reference number.'],
-  ['Status & Tracking', 'My application is delayed. Who can help?', 'Call 1800-11-0022 with your reference number, raise a support request below, or register a grievance through the CPGRAMS link in the Grievance Redressal section.'],
+  ['Status & Tracking', 'My application is delayed. Who can help?', 'Share your reference number in a support request below, or register a grievance through the CPGRAMS link in the Grievance Redressal section.'],
   ['Accounts', 'How is my account protected?', 'Passwords are stored only as bcrypt hashes and sessions use signed tokens. Use a strong, unique password and log out on shared devices.'],
   ['Accounts', 'How do I reset my password?', 'On the Login page choose “Forgot password?”. A one-time reset code is issued for your registered email address.']
 ];
@@ -150,7 +150,6 @@ export default function Help() {
 
         <aside className="help-side">
           <section className="card side-box" id="contact"><h2>Contact information</h2>
-            <a className="contact-row" href="tel:18001100022"><span className="ico"><Icon name="phone" size={16} /></span><div><strong>Toll-free: 1800-11-0022</strong><span className="muted small">Daily, 8:00 AM – 8:00 PM IST</span></div></a>
             <a className="contact-row" href="mailto:support-demo@citizenschemes.example"><span className="ico"><Icon name="mail" size={16} /></span><div><strong>Email support</strong><span className="muted small">support-demo@citizenschemes.example (sample address)</span></div></a>
             <div className="contact-row" id="whatsapp"><span className="ico"><Icon name="message" size={16} /></span><div><strong>WhatsApp Assistant (demo)</strong><span className="muted small">There is no live WhatsApp service. You can share a message from your own WhatsApp.</span><a className="link small" target="_blank" rel="noopener noreferrer" href="https://api.whatsapp.com/send?text=Hello%20CitizenSchemes">Open WhatsApp</a></div></div>
           </section>
