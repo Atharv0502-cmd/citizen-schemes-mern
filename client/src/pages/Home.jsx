@@ -16,7 +16,7 @@ export default function Home() {
   const [featured, setFeatured] = useState([]);
 
   useEffect(() => {
-    document.title = 'CitizenSchemes — National Welfare Scheme Portal';
+    document.title = 'CitizenSchemes — Independent Scheme Finder';
     schemeService.meta().then(setMeta).catch(() => {});
     schemeService.bySlugs(FEATURED.map((f) => f[0])).then((r) => setFeatured(r.items || [])).catch(() => {});
   }, []);
